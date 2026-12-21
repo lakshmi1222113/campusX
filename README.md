@@ -4,9 +4,14 @@ A full-stack marketplace where college students can buy, sell, and request campu
 
 ## Screenshots
 
-| Home | Listing | Cart |
-|---|---|---|
-| ![home](./screenshots/home.png) | ![listing](./screenshots/listing.png) | ![cart](./screenshots/cart.png) |
+### Home Page
+![CampusX Home Page](./screenshots/home.png)
+
+### Marketplace
+![CampusX Marketplace](./screenshots/marketplace.png)
+
+### User Profile
+![CampusX User Profile](./screenshots/profile.png)
 
 ## Features
 
