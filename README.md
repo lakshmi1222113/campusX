@@ -15,14 +15,16 @@ A full-stack marketplace where college students can buy, sell, and request campu
 
 ## Features
 
-- User registration and login with [JWT / sessions: write what you used]
+- User registration and login
 - Create, edit, and delete item listings with images
-- Search and filter listings by [category / price: write what you built]
-- "Wanted items": post a request for something you need
-- Offers: make and respond to offers on listings
-- Wishlist and cart
+- Search and filter listings
+- Wanted Items: Post a request for something you need
+- Wishlist and cart management
 - Order placement and order history
-- [Add any other feature: admin panel, notifications, chat]
+- Buyer and seller order management
+- User profile management
+- Password management
+- Notifications
 
 ## Tech Stack
 
@@ -31,75 +33,160 @@ A full-stack marketplace where college students can buy, sell, and request campu
 | Frontend | React.js |
 | Backend | Node.js, Express.js (REST APIs) |
 | Database | PostgreSQL with Prisma ORM |
-| Auth | [JWT / bcrypt: write what you used] |
+| Authentication | Authentication middleware |
 | Tools | Git, GitHub, Postman |
 
 ## Project Structure
 
-```
+```text
 CampusX/
-├── client/      # React frontend
-├── server/      # Express backend
-│   ├── prisma/  # Schema and migrations
-│   └── ...
+├── backend/       # Express backend
+├── frontend/      # React frontend
+├── home.png
+├── marketplace.png
+├── profile.png
 └── README.md
 ```
 
 ## Run Locally
 
-**Prerequisites:** Node.js 18+, PostgreSQL (or a free Neon database)
+**Prerequisites:** Node.js, npm, and PostgreSQL.
 
 ```bash
-# 1. Clone
-git clone [YOUR REPO URL]
-cd CampusX
+# 1. Clone the repository
+git clone https://github.com/lakshmi1222113/campusX.git
+cd campusX
 
 # 2. Backend
-cd server
+cd backend
 npm install
-cp .env.example .env        # then fill in the values below
-npx prisma migrate dev
-npm run dev
-
-# 3. Frontend (new terminal)
-cd client
-npm install
-npm run dev
 ```
 
-**Environment variables (`server/.env`):**
+Create a `.env` file inside the backend folder and configure the required environment variables.
 
-```
-DATABASE_URL=postgresql://user:password@host:5432/dbname
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
 JWT_SECRET=your_secret_here
 PORT=5000
 ```
 
+Run database migrations if required by your project setup:
+
+```bash
+npx prisma migrate dev
+```
+
+Start the backend using your configured npm script.
+
+```bash
+npm run dev
+```
+
+Open a new terminal for the frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
 ## API Overview
+
+Base URL: `/api`
+
+### Authentication — `/api/auth`
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| POST | `/register` | Public | Register a user |
+| POST | `/login` | Public | Log in |
+| GET | `/me` | Protected | Get the logged-in user's details |
+| PATCH | `/profile` | Protected | Update the user's profile |
+| PATCH | `/change-password` | Protected | Change the user's password |
+
+### Categories — `/api/categories`
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| GET | `/` | Public | Get categories |
+| POST | `/` | Protected, admin only | Create a category |
+
+### Listings — `/api/listings`
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| GET | `/` | Public; optional authentication | Get listings |
+| GET | `/mine` | Protected | Get the logged-in user's listings |
+| GET | `/:id` | Public | Get a listing by ID |
+| POST | `/` | Protected | Create a listing (image upload supported) |
+| PATCH | `/:id` | Protected | Update a listing |
+| DELETE | `/:id` | Protected | Delete a listing |
+
+### Wanted Items — `/api/wanted-items`
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| GET | `/` | Public | Get wanted-item requests |
+| GET | `/?mine=true` | Protected | Get the logged-in user's requests |
+| POST | `/` | Protected | Create a wanted-item request |
+| PATCH | `/:id` | Protected | Update a wanted-item request |
+| DELETE | `/:id` | Protected | Delete a wanted-item request |
+
+### Cart — `/api/cart`
+
+All cart endpoints require authentication.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | /api/auth/register | Create an account |
-| POST | /api/auth/login | Log in |
-| GET | /api/listings | Get all listings (supports search) |
-| POST | /api/listings | Create a listing (auth required) |
-| POST | /api/offers | Make an offer on a listing |
-| POST | /api/orders | Place an order |
+| GET | `/` | Get the user's cart |
+| POST | `/` | Add an item to the cart |
+| PATCH | `/:id` | Update a cart item |
+| DELETE | `/:id` | Remove an item from the cart |
 
-*(Replace with your real routes.)*
+### Wishlist — `/api/wishlist`
+
+All wishlist endpoints require authentication.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Get the user's wishlist |
+| POST | `/` | Add an item to the wishlist |
+| DELETE | `/:id` | Remove an item from the wishlist |
+
+### Orders — `/api/orders`
+
+All order endpoints require authentication.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/mine` | Get the buyer's orders |
+| POST | `/` | Create an order |
+| PATCH | `/:id/cancel` | Cancel an order |
+| PATCH | `/:id/confirm-pickup` | Confirm a pickup schedule |
+| PATCH | `/:id/request-reschedule` | Request a pickup reschedule |
+| GET | `/seller` | Get the seller's orders |
+| PATCH | `/:id/status` | Update an order's status |
+| PATCH | `/:id/pickup-schedule` | Propose a pickup schedule |
+| PATCH | `/:id/ready` | Mark an order ready for pickup |
+| PATCH | `/:id/collected` | Mark an order as collected |
 
 ## What I Learned
 
-- Designing a relational schema with Prisma and handling relations between users, listings, offers, and orders
-- Building protected REST APIs and handling auth on the frontend
-- [Add 1 or 2 real challenges you solved, such as image uploads or search]
+- Building REST APIs using Node.js and Express.js
+- Working with PostgreSQL through Prisma ORM
+- Implementing protected routes and authentication
+- Managing marketplace workflows such as listings, cart, wishlist, and orders
+- Handling image uploads for listings
+- Managing buyer and seller order workflows
 
 ## Future Improvements
 
-- Payment integration (Razorpay test mode)
-- Real-time chat between buyer and seller
+- Payment integration
+- Real-time chat between buyers and sellers
 - Email notifications
 
 ## Author
 
-**Gayam Venkatalakshmi**: [LinkedIn] | [GitHub] | lakshmi1222113@gmail.com
+**Gayam Venkatalakshmi**
+
+GitHub: [lakshmi1222113](https://github.com/lakshmi1222113)
